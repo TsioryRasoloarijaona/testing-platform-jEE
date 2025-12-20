@@ -3,7 +3,9 @@ target/
 !**/src/main/**/target/
 !**/src/test/**/target/
 .kotlin
-.idea
+.idea/queries
+.idea/dataSources
+.idea/*.xml
 
 ### IntelliJ IDEA ###
 .idea/modules.xml
