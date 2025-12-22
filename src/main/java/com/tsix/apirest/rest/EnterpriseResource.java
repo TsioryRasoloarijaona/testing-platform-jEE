@@ -12,6 +12,7 @@ import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.Response;
 
 import java.util.List;
+import java.util.UUID;
 
 @Path("/enterprises")
 @Produces("application/json")
@@ -38,6 +39,12 @@ public class EnterpriseResource {
                     .status(500)
                     .entity("Error inserting enterprise: " + e.getMessage()).build() ;
         }
+    }
+
+    @GET
+    @Path("/{id}")
+    public Response getEnterpriseById(@PathParam("id") UUID id){
+        return Response.ok(enterpriseRepo.findById((Enterprise.class) , id)).build() ;
     }
 
     @POST

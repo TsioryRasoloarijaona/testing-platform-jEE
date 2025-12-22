@@ -7,6 +7,7 @@ import com.tsix.apirest.repository.EnterpriseRepo;
 import com.tsix.apirest.utils.Generator;
 import jakarta.ejb.Stateless;
 import jakarta.inject.Inject;
+import org.mindrot.jbcrypt.BCrypt;
 
 @Stateless
 public class EnterpriseService {
@@ -20,7 +21,11 @@ public class EnterpriseService {
         try {
             Enterprise enterpriseSaved = repo.save(enterprise);
             AdminAccount adminAccount = Generator.accountGenerator(enterpriseSaved);
-            return adminAccountRepo.save(adminAccount);
+            String plainPassword = adminAccount.getPassword();
+            String hashedPwd = BCrypt.hashpw(plainPassword, BCrypt.gensalt(12));
+            adminAccount.setPassword(hashedPwd);
+            adminAccountRepo.save(adminAccount);
+            return new AdminAccount(adminAccount.getUsername() , plainPassword) ;
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
