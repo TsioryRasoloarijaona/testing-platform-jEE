@@ -1,4 +1,4 @@
-package com.tsix.apirest.Dto;
+package com.tsix.apirest.entity;
 
 
 import jakarta.persistence.*;
