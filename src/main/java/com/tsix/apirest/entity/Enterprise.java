@@ -23,6 +23,14 @@ public class Enterprise {
         this.domain = domain;
     }
 
+    public Enterprise(String name, Domain domain) {
+        this.name = name;
+        this.domain = domain;
+    }
+
+    public Enterprise(UUID id){
+        this.id = id;
+    }
     public Enterprise() {}
 
     public UUID getId() {

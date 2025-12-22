@@ -23,6 +23,10 @@ public class Domain {
         this.name = name;
     }
 
+    public Domain(String name) {
+        this.name = name;
+    }
+
     public int getId() {
         return id;
     }
