@@ -46,7 +46,13 @@ public class AdminAccount {
         return username;
     }
 
+    public String getPassword(){return password;}
+
     public void setEnterprise(Enterprise enterprise) {
         this.enterprise = enterprise;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
     }
 }
