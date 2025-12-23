@@ -1,6 +1,5 @@
 package com.tsix.apirest.rest;
-
-import com.tsix.apirest.entity.AdminAccount;
+import com.tsix.apirest.dto.LoginAndResponse;
 import com.tsix.apirest.entity.Domain;
 import com.tsix.apirest.entity.Enterprise;
 import com.tsix.apirest.repository.DomainRepo;
@@ -29,7 +28,7 @@ public class EnterpriseResource {
     @Transactional
     public Response insertEnterprise(Enterprise enterprise){
         try{
-            AdminAccount insertedEnterprise = service.insertEnterprise(enterprise) ;
+            LoginAndResponse insertedEnterprise = service.insertEnterprise(enterprise) ;
             return Response
                     .status(201)
                     .entity(insertedEnterprise)

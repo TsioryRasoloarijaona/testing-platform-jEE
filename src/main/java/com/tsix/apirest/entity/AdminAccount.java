@@ -2,6 +2,8 @@ package com.tsix.apirest.entity;
 
 import jakarta.persistence.*;
 
+import java.util.UUID;
+
 @Entity
 public class AdminAccount {
     @Id
@@ -48,8 +50,8 @@ public class AdminAccount {
 
     public String getPassword(){return password;}
 
-    public void setEnterprise(Enterprise enterprise) {
-        this.enterprise = enterprise;
+    public UUID getEnterpriseId() {
+        return enterprise.getId();
     }
 
     public void setPassword(String password) {

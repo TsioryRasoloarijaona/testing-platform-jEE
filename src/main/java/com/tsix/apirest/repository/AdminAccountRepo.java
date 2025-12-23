@@ -4,6 +4,8 @@ import com.tsix.apirest.entity.AdminAccount;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.persistence.EntityManager;
 
+import java.util.Optional;
+
 @ApplicationScoped
 public class AdminAccountRepo extends CrudRepo<AdminAccount>{
     AdminAccountRepo(EntityManager entityManager) {
@@ -13,4 +15,9 @@ public class AdminAccountRepo extends CrudRepo<AdminAccount>{
     AdminAccountRepo() {
         super();
     }
+
+    public Optional<AdminAccount> findByUsername(String username) {
+        return Optional.ofNullable(entityManager.createQuery("SELECT a FROM AdminAccount a WHERE a.username = :username", AdminAccount.class).setParameter("username", username).getSingleResult());
+    }
+
 }

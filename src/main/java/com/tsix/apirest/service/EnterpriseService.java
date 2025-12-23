@@ -2,12 +2,17 @@ package com.tsix.apirest.service;
 
 import com.tsix.apirest.entity.AdminAccount;
 import com.tsix.apirest.entity.Enterprise;
+import com.tsix.apirest.dto.LoginAndResponse;
 import com.tsix.apirest.repository.AdminAccountRepo;
 import com.tsix.apirest.repository.EnterpriseRepo;
 import com.tsix.apirest.utils.Generator;
+import com.tsix.apirest.utils.JwtUtils;
 import jakarta.ejb.Stateless;
 import jakarta.inject.Inject;
+import jakarta.ws.rs.NotAuthorizedException;
 import org.mindrot.jbcrypt.BCrypt;
+
+import java.util.Optional;
 
 @Stateless
 public class EnterpriseService {
@@ -15,9 +20,10 @@ public class EnterpriseService {
     private EnterpriseRepo repo ;
     @Inject
     private AdminAccountRepo adminAccountRepo ;
+    private static final String dummyPassword = "$2a$12$C6UzMDM.H6dfI/f/IKcEeOe4Gk6bZx1vKp2M9U1J0zQeC9Z9e" ;
     public EnterpriseService() {}
 
-    public AdminAccount insertEnterprise(Enterprise enterprise){
+    public LoginAndResponse insertEnterprise(Enterprise enterprise){
         try {
             Enterprise enterpriseSaved = repo.save(enterprise);
             AdminAccount adminAccount = Generator.accountGenerator(enterpriseSaved);
@@ -25,9 +31,26 @@ public class EnterpriseService {
             String hashedPwd = BCrypt.hashpw(plainPassword, BCrypt.gensalt(12));
             adminAccount.setPassword(hashedPwd);
             adminAccountRepo.save(adminAccount);
-            return new AdminAccount(adminAccount.getUsername() , plainPassword) ;
+            return new LoginAndResponse(adminAccount.getUsername(), plainPassword) ;
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
     }
+
+    public String authManager(LoginAndResponse loginAndResponse){
+        Optional<AdminAccount> adminAccount = adminAccountRepo.findByUsername(loginAndResponse.username()) ;
+        String hashToCheck = (adminAccount.isPresent())
+                ? adminAccount.get().getPassword()
+                : dummyPassword ;
+        boolean passwordMatches = BCrypt.checkpw(loginAndResponse.password(), hashToCheck) ;
+
+        if (adminAccount.isPresent() && passwordMatches) {
+            return JwtUtils.generateToken(
+                    adminAccount.get().getId() ,
+                    adminAccount.get().getUsername()
+            ) ;
+        }
+        throw new NotAuthorizedException("Invalid credentials") ;
+    }
+
 }
