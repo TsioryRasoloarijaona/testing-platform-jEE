@@ -18,7 +18,6 @@ public class AuthResource {
     @POST
     @Produces("application/json")
     public Response login(LoginAndResponse request , @Context HttpServletResponse response){
-        try{
             String token = service.authManager(request) ;
             Cookie cookie = new Cookie("test_token" , token) ;
             cookie.setPath("/");
@@ -27,11 +26,6 @@ public class AuthResource {
             return Response
                     .ok()
                     .build() ;
-        } catch (Exception e) {
-            return Response
-                    .status(Response.Status.UNAUTHORIZED)
-                    .entity(e)
-                    .build() ;
-        }
+
     }
 }
