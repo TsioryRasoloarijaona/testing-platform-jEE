@@ -5,6 +5,8 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.Set;
+
 @Entity
 @AllArgsConstructor
 @Data
@@ -25,4 +27,11 @@ public class Question {
 
     @Column(nullable = false)
     private double points ;
+
+    @OneToMany(mappedBy = "question")
+    private Set<TestQuestions> testQuestions ;
+
+    public Question(int id) {
+        this.id = id;
+    }
 }
