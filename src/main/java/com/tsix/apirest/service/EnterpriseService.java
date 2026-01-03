@@ -4,14 +4,12 @@ import com.tsix.apirest.entity.AdminAccount;
 import com.tsix.apirest.entity.Enterprise;
 import com.tsix.apirest.dto.LoginAndResponse;
 import com.tsix.apirest.exceptions.userExceptions.InvalidCredentialException;
-import com.tsix.apirest.exceptions.userExceptions.UserNameAlreadyTaken;
 import com.tsix.apirest.repository.AdminAccountRepo;
 import com.tsix.apirest.repository.EnterpriseRepo;
 import com.tsix.apirest.utils.Generator;
-import com.tsix.apirest.utils.JwtUtils;
+import com.tsix.apirest.security.JwtUtils;
 import jakarta.ejb.Stateless;
 import jakarta.inject.Inject;
-import jakarta.ws.rs.NotAuthorizedException;
 import org.mindrot.jbcrypt.BCrypt;
 
 import java.util.Optional;

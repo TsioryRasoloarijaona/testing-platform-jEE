@@ -24,5 +24,4 @@ public class AdminAccountRepo extends CrudRepo<AdminAccount>{
                 .stream()
                 .findFirst();
     }
-
 }
