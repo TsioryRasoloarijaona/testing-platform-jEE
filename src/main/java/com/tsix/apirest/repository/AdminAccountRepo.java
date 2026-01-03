@@ -17,7 +17,11 @@ public class AdminAccountRepo extends CrudRepo<AdminAccount>{
     }
 
     public Optional<AdminAccount> findByUsername(String username) {
-        return Optional.ofNullable(entityManager.createQuery("SELECT a FROM AdminAccount a WHERE a.username = :username", AdminAccount.class).setParameter("username", username).getSingleResult());
+        return entityManager
+                .createQuery("SELECT a FROM AdminAccount a WHERE a.username = :username", AdminAccount.class)
+                .setParameter("username", username)
+                .getResultList()
+                .stream()
+                .findFirst();
     }
-
 }
