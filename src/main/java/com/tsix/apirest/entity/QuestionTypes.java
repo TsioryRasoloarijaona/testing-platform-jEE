@@ -17,4 +17,8 @@ public class QuestionTypes {
     private int id ;
     @Column(unique = true , nullable = false)
     private String type ;
+
+    public QuestionTypes(int id) {
+        this.id = id ;
+    }
 }

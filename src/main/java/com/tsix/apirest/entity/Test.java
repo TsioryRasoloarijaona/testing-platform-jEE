@@ -5,6 +5,8 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.Set;
+
 @Entity
 @AllArgsConstructor
 @NoArgsConstructor
@@ -32,4 +34,7 @@ public class Test {
     private Boolean isActive ;
 
     private Boolean isPublic ;
+
+    @OneToMany(mappedBy = "test")
+    private Set<TestQuestions> testQuestions ;
 }
