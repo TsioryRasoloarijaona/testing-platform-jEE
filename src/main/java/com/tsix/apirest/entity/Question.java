@@ -45,6 +45,10 @@ public class Question {
     @OneToMany(mappedBy = "question")
     private Set<TestQuestions> testQuestions ;
 
+    @ManyToOne
+    @JoinColumn(name = "enterprise_id")
+    private Enterprise enterprise ;
+
     public Question(int id) {
         this.id = id;
     }

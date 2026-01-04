@@ -24,7 +24,7 @@ public class TestService {
                 .findById(QuestionTypes.class, question
                         .getTypes()
                         .getId())
-                .get()
+                .orElseThrow()
                 .getType();
         if(checkAnswer(question, questionType)){
             question.getAnswers().forEach(answer -> answer.setQuestion(question));
