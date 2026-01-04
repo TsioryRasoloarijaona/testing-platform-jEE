@@ -3,6 +3,7 @@ package com.tsix.apirest.service;
 import com.tsix.apirest.entity.AdminAccount;
 import com.tsix.apirest.entity.Enterprise;
 import com.tsix.apirest.dto.LoginAndResponse;
+import com.tsix.apirest.exceptions.userExceptions.AlreadyExistException;
 import com.tsix.apirest.exceptions.userExceptions.InvalidCredentialException;
 import com.tsix.apirest.repository.AdminAccountRepo;
 import com.tsix.apirest.repository.EnterpriseRepo;
@@ -24,6 +25,10 @@ public class EnterpriseService {
     public EnterpriseService() {}
 
     public LoginAndResponse insertEnterprise(Enterprise enterprise){
+            repo.findByName(enterprise.getName())
+                    .ifPresent(e -> {throw new AlreadyExistException("Enterprise with name "
+                    + e.getName() +
+                    " already is already taken choose another name");});
             Enterprise enterpriseSaved = repo.save(enterprise);
             AdminAccount adminAccount = Generator.accountGenerator(enterpriseSaved);
             String plainPassword = adminAccount.getPassword();
@@ -48,5 +53,4 @@ public class EnterpriseService {
         }
         throw new InvalidCredentialException();
     }
-
 }

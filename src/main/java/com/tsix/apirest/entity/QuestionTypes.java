@@ -12,13 +12,19 @@ import lombok.Setter;
 @Getter
 @Setter
 public class QuestionTypes {
+
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
     private int id ;
+
     @Column(unique = true , nullable = false)
     private String type ;
 
     public QuestionTypes(int id) {
         this.id = id ;
+    }
+
+    private QuestionTypes(String type) {
+        this.type = type ;
     }
 }

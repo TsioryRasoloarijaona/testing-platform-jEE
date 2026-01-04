@@ -23,21 +23,16 @@ public class EnterpriseResource {
     @Inject
     private DomainRepo domainRepo ;
 
+
     @POST
     @Consumes("application/json")
     @Transactional
     public Response insertEnterprise(Enterprise enterprise){
-        try{
-            LoginAndResponse insertedEnterprise = service.insertEnterprise(enterprise) ;
-            return Response
-                    .status(201)
-                    .entity(insertedEnterprise)
-                    .build() ;
-        } catch (Exception e) {
-            return Response
-                    .status(500)
-                    .entity("Error inserting enterprise: " + e.getMessage()).build() ;
-        }
+
+        LoginAndResponse insertedEnterprise = service.insertEnterprise(enterprise) ;
+        return Response.status(201)
+                .entity(insertedEnterprise)
+                .build() ;
     }
 
     @GET
