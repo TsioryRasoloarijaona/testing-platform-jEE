@@ -3,6 +3,7 @@ package com.tsix.apirest.entity;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.util.HashSet;
 import java.util.Set;
 
 @Entity
@@ -32,14 +33,14 @@ public class Question {
         cascade = CascadeType.ALL,
         orphanRemoval = true
     )
-    private Set<Answer> answers ;
+    private Set<Answer> answers = new HashSet<>();
 
-    @OneToMany(
+    @OneToOne(
             mappedBy = "question",
             cascade = CascadeType.ALL,
             orphanRemoval = true
     )
-    private Set<OpenAnswer> openAnswers ;
+    private OpenAnswer openAnswers ;
 
     @OneToMany(mappedBy = "question")
     private Set<TestQuestions> testQuestions ;

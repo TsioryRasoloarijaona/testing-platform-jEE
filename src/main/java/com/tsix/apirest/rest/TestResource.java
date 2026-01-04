@@ -4,6 +4,7 @@ import com.tsix.apirest.entity.Question;
 import com.tsix.apirest.entity.QuestionTypes;
 import com.tsix.apirest.repository.QuestionRepo;
 import com.tsix.apirest.repository.QuestionTypesRepo;
+import com.tsix.apirest.service.TestService;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
 import jakarta.ws.rs.Consumes;
@@ -13,6 +14,7 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 
+import java.security.PrivateKey;
 import java.util.List;
 
 @Path("/test")
@@ -21,6 +23,8 @@ public class TestResource {
     private QuestionRepo questionRepo;
     @Inject
     private QuestionTypesRepo questionTypesRepo;
+    @Inject
+    private TestService service ;
 
     @POST
     @Path("/questions")
@@ -28,13 +32,10 @@ public class TestResource {
     @Transactional
     @Produces(MediaType.APPLICATION_JSON)
     public Response insertQuestions(Question question){
-        if (question.getAnswers() != null){
-            question.getAnswers().forEach(answer -> answer.setQuestion(question));
-        }
-        Question q = questionRepo.save(question) ;
+        String saved = service.insertQuestionAnswer(question) ;
         return Response
                 .status(201)
-                .entity("question saved: " + q.getId())
+                .entity(saved)
                 .build() ;
     }
 

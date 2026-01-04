@@ -6,6 +6,9 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.HashSet;
+import java.util.Set;
+
 @Entity
 @NoArgsConstructor
 @AllArgsConstructor
@@ -15,8 +18,17 @@ public class OpenAnswer {
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
     private int id;
+
+    @Column(nullable = false)
     private String expectedAnswer ;
-    @ManyToOne
+    @OneToOne
     @JoinColumn(name = "question_id")
     private Question question ;
+
+    @OneToMany(
+            mappedBy = "openAnswer",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true
+    )
+    private Set<KeyWords> keyWords = new HashSet<>() ;
 }
