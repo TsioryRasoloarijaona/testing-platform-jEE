@@ -1,15 +1,15 @@
 package com.tsix.apirest.entity;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
+import java.util.HashSet;
 import java.util.Set;
 
 @Entity
 @AllArgsConstructor
-@Data
+@Getter
+@Setter
 @NoArgsConstructor
 public class Question {
     @Id
@@ -27,6 +27,20 @@ public class Question {
 
     @Column(nullable = false)
     private double points ;
+
+    @OneToMany(
+        mappedBy = "question",
+        cascade = CascadeType.ALL,
+        orphanRemoval = true
+    )
+    private Set<Answer> answers = new HashSet<>();
+
+    @OneToOne(
+            mappedBy = "question",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true
+    )
+    private OpenAnswer openAnswers ;
 
     @OneToMany(mappedBy = "question")
     private Set<TestQuestions> testQuestions ;

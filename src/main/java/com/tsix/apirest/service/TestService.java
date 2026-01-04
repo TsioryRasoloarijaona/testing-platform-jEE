@@ -1,0 +1,71 @@
+package com.tsix.apirest.service;
+
+import com.tsix.apirest.entity.*;
+import com.tsix.apirest.exceptions.userExceptions.BadRequestException;
+import com.tsix.apirest.repository.OpenAnswerRepo;
+import com.tsix.apirest.repository.QuestionRepo;
+import com.tsix.apirest.repository.QuestionTypesRepo;
+import jakarta.ejb.Stateless;
+import jakarta.inject.Inject;
+
+import java.util.Set;
+
+@Stateless
+public class TestService {
+    @Inject
+    private QuestionRepo questionRepo;
+    @Inject
+    private QuestionTypesRepo questionTypesRepo;
+    @Inject
+    private OpenAnswerRepo openAnswerRepo ;
+
+    public String insertQuestionAnswer(Question question){
+        String questionType = questionTypesRepo
+                .findById(QuestionTypes.class, question
+                        .getTypes()
+                        .getId())
+                .get()
+                .getType();
+        if(checkAnswer(question, questionType)){
+            question.getAnswers().forEach(answer -> answer.setQuestion(question));
+            questionRepo.save(question);
+            return "Question with id " + question.getId() + " saved successfully." ;
+        } else if (checkOpenAnswer(question, questionType)) {
+            OpenAnswer openAnswer = question.getOpenAnswers();
+            question.getOpenAnswers().getKeyWords().forEach(keyWords -> keyWords.setOpenAnswer(openAnswer));
+            openAnswer.setQuestion(question);
+            Question q = questionRepo.save(question);
+            return "Question with id " + q.getId() + " and its open answer saved successfully." ;
+        }
+       throw new BadRequestException("Invalid answers for question type: " + questionType) ;
+    }
+
+    private boolean checkAnswer(Question question , String questionType) {
+        if (question.getAnswers() == null) {
+            return false;
+        }
+
+        if (questionType.equalsIgnoreCase("qcm")) {
+            return question.getAnswers()
+                    .stream()
+                    .anyMatch(Answer::isCorrect);
+        } else if (questionType.equals("true or false")) {
+            return question.getAnswers()
+                    .stream()
+                    .anyMatch(a -> a.isCorrect() && "true".equalsIgnoreCase(a.getLabel()))
+                    && question.getAnswers().size() == 2;
+        }
+        return false;
+    }
+
+    private boolean checkOpenAnswer(Question question , String questionType ){
+        if (question.getOpenAnswers() == null){
+            return false ;
+        } else if (questionType.equalsIgnoreCase("open question")) {
+            OpenAnswer openAnswer = question.getOpenAnswers();
+            return !openAnswer.getKeyWords().isEmpty();
+        }
+        return false ;
+    }
+
+}

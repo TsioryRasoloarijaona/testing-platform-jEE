@@ -8,7 +8,7 @@ import jakarta.ws.rs.ext.Provider;
 public class GlobalExceptionMapper implements ExceptionMapper<Throwable> {
     @Override
     public Response toResponse(Throwable throwable) {
-        throwable.fillInStackTrace();
+        throwable.printStackTrace();
         return Response.status(Response.Status.INTERNAL_SERVER_ERROR).entity("an error has occurred").build();
     }
 }
