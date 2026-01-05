@@ -40,7 +40,7 @@ public class TestService {
        throw new BadRequestException("Invalid answers for question type: " + questionType) ;
     }
 
-    private boolean checkAnswer(Question question , String questionType) {
+    public boolean checkAnswer(Question question , String questionType) {
         if (question.getAnswers() == null) {
             return false;
         }
@@ -53,12 +53,16 @@ public class TestService {
             return question.getAnswers()
                     .stream()
                     .anyMatch(a -> a.isCorrect() && "true".equalsIgnoreCase(a.getLabel()))
-                    && question.getAnswers().size() == 2;
+                    && question.getAnswers().size() == 2
+                    && question.getAnswers()
+                    .stream()
+                    .filter(answer -> answer.getLabel().equalsIgnoreCase("true"))
+                    .count() == 1;
         }
         return false;
     }
 
-    private boolean checkOpenAnswer(Question question , String questionType ){
+    public boolean checkOpenAnswer(Question question , String questionType ){
         if (question.getOpenAnswers() == null){
             return false ;
         } else if (questionType.equalsIgnoreCase("open question")) {
