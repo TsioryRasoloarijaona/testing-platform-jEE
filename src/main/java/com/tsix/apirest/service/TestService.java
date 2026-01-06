@@ -1,15 +1,19 @@
 package com.tsix.apirest.service;
 
+import com.tsix.apirest.dto.QuestionResponse;
 import com.tsix.apirest.entity.test.Answer;
 import com.tsix.apirest.entity.test.OpenAnswer;
 import com.tsix.apirest.entity.test.Question;
 import com.tsix.apirest.entity.test.QuestionTypes;
 import com.tsix.apirest.exceptions.userExceptions.BadRequestException;
+import com.tsix.apirest.mapper.QuestionMapper;
 import com.tsix.apirest.repository.OpenAnswerRepo;
 import com.tsix.apirest.repository.QuestionRepo;
 import com.tsix.apirest.repository.QuestionTypesRepo;
 import jakarta.ejb.Stateless;
 import jakarta.inject.Inject;
+
+import java.util.List;
 
 @Stateless
 public class TestService {
@@ -19,6 +23,8 @@ public class TestService {
     private QuestionTypesRepo questionTypesRepo;
     @Inject
     private OpenAnswerRepo openAnswerRepo ;
+    @Inject
+    private QuestionMapper mapper ;
 
     public String insertQuestionAnswer(Question question){
         String questionType = questionTypesRepo
@@ -74,6 +80,13 @@ public class TestService {
             return !openAnswer.getKeyWords().isEmpty();
         }
         return false ;
+    }
+
+    public List<QuestionResponse> allQuestion(){
+        List<Question> questions = questionRepo.findAll(Question.class) ;
+        return questions.stream()
+                .map(mapper::toDto)
+                .toList() ;
     }
 
 }

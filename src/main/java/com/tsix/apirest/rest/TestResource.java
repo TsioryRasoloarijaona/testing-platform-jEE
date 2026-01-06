@@ -1,5 +1,6 @@
 package com.tsix.apirest.rest;
 
+import com.tsix.apirest.dto.QuestionResponse;
 import com.tsix.apirest.entity.test.Question;
 import com.tsix.apirest.entity.test.QuestionTypes;
 import com.tsix.apirest.repository.QuestionRepo;
@@ -7,14 +8,12 @@ import com.tsix.apirest.repository.QuestionTypesRepo;
 import com.tsix.apirest.service.TestService;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
-import jakarta.ws.rs.Consumes;
-import jakarta.ws.rs.POST;
-import jakarta.ws.rs.Path;
-import jakarta.ws.rs.Produces;
+import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 
 import java.util.List;
+import java.util.UUID;
 
 @Path("/test")
 public class TestResource {
@@ -35,6 +34,17 @@ public class TestResource {
         return Response
                 .status(201)
                 .entity(saved)
+                .build() ;
+    }
+
+    @GET
+    @Path("/questions")
+    @Produces(MediaType.APPLICATION_JSON)
+    public Response getQuestions(){
+        List<QuestionResponse> questions = service.allQuestion() ;
+        return Response
+                .ok()
+                .entity(questions)
                 .build() ;
     }
 
