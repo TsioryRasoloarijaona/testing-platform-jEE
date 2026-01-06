@@ -1,7 +1,7 @@
 package com.tsix.apirest.service;
 
-import com.tsix.apirest.entity.AdminAccount;
-import com.tsix.apirest.entity.Enterprise;
+import com.tsix.apirest.entity.enterprise.AdminAccount;
+import com.tsix.apirest.entity.enterprise.Enterprise;
 import com.tsix.apirest.dto.LoginAndResponse;
 import com.tsix.apirest.exceptions.userExceptions.AlreadyExistException;
 import com.tsix.apirest.exceptions.userExceptions.InvalidCredentialException;

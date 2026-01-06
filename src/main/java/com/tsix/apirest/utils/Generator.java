@@ -1,7 +1,7 @@
 package com.tsix.apirest.utils;
 
-import com.tsix.apirest.entity.AdminAccount;
-import com.tsix.apirest.entity.Enterprise;
+import com.tsix.apirest.entity.enterprise.AdminAccount;
+import com.tsix.apirest.entity.enterprise.Enterprise;
 
 import java.security.SecureRandom;
 

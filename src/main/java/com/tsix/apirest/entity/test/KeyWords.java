@@ -1,4 +1,4 @@
-package com.tsix.apirest.entity;
+package com.tsix.apirest.entity.test;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -9,17 +9,13 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 @Data
-public class Answer {
+public class KeyWords {
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
     private int id ;
     @ManyToOne
-    @JoinColumn(name = "question_id")
-    private Question question ;
+    @JoinColumn(name = "open_answer_id")
+    private OpenAnswer openAnswer ;
     @Column(nullable = false)
-    private String label ;
-    @Column(nullable = false , name = "is_correct")
-    private boolean isCorrect ;
-
-
+    private String keyword ;
 }

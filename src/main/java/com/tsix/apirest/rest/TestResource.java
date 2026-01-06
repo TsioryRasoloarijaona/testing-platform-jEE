@@ -1,7 +1,7 @@
 package com.tsix.apirest.rest;
 
-import com.tsix.apirest.entity.Question;
-import com.tsix.apirest.entity.QuestionTypes;
+import com.tsix.apirest.entity.test.Question;
+import com.tsix.apirest.entity.test.QuestionTypes;
 import com.tsix.apirest.repository.QuestionRepo;
 import com.tsix.apirest.repository.QuestionTypesRepo;
 import com.tsix.apirest.service.TestService;
@@ -14,7 +14,6 @@ import jakarta.ws.rs.Produces;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 
-import java.security.PrivateKey;
 import java.util.List;
 
 @Path("/test")

@@ -1,9 +1,9 @@
 package unitTest;
 
-import com.tsix.apirest.entity.Answer;
-import com.tsix.apirest.entity.KeyWords;
-import com.tsix.apirest.entity.OpenAnswer;
-import com.tsix.apirest.entity.Question;
+import com.tsix.apirest.entity.test.Answer;
+import com.tsix.apirest.entity.test.KeyWords;
+import com.tsix.apirest.entity.test.OpenAnswer;
+import com.tsix.apirest.entity.test.Question;
 import com.tsix.apirest.service.TestService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -71,18 +71,6 @@ public class TestServiceTest {
         Answer aTrue = new Answer(0, q, "true", true);
         Answer aFalse = new Answer(0, q, "false", true);
         q.setAnswers(Set.of(aTrue, aFalse));
-        assertFalse(service.checkAnswer(q, "true or false"));
-    }
-
-    @Test
-    void shouldReturnFalseForTrueFalseWhenWrongConfiguration() {
-        Question q = new Question();
-
-        Answer aTrue = new Answer(0, q, "true", true);
-        Answer aFalse = new Answer(0, q, "false", true);
-
-        q.setAnswers(Set.of(aTrue, aFalse));
-
         assertFalse(service.checkAnswer(q, "true or false"));
     }
 

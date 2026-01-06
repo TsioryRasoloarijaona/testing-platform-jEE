@@ -1,8 +1,7 @@
 package com.tsix.apirest.repository;
 
-import com.tsix.apirest.entity.QuestionTypes;
+import com.tsix.apirest.entity.test.QuestionTypes;
 import jakarta.enterprise.context.ApplicationScoped;
-import jakarta.persistence.Entity;
 import jakarta.persistence.EntityManager;
 @ApplicationScoped
 public class QuestionTypesRepo extends CrudRepo<QuestionTypes>{

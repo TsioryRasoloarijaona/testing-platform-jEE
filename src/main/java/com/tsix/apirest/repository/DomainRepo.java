@@ -1,6 +1,6 @@
 package com.tsix.apirest.repository;
 
-import com.tsix.apirest.entity.Domain;
+import com.tsix.apirest.entity.enterprise.Domain;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.persistence.EntityManager;
 @ApplicationScoped

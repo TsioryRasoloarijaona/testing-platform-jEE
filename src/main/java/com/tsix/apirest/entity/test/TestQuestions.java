@@ -1,4 +1,4 @@
-package com.tsix.apirest.entity;
+package com.tsix.apirest.entity.test;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -24,4 +24,6 @@ public class TestQuestions {
     private Test test ;
     
     private int position ;
+
+    private String accessCode ;
 }

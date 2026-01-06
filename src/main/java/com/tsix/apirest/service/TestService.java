@@ -1,14 +1,15 @@
 package com.tsix.apirest.service;
 
-import com.tsix.apirest.entity.*;
+import com.tsix.apirest.entity.test.Answer;
+import com.tsix.apirest.entity.test.OpenAnswer;
+import com.tsix.apirest.entity.test.Question;
+import com.tsix.apirest.entity.test.QuestionTypes;
 import com.tsix.apirest.exceptions.userExceptions.BadRequestException;
 import com.tsix.apirest.repository.OpenAnswerRepo;
 import com.tsix.apirest.repository.QuestionRepo;
 import com.tsix.apirest.repository.QuestionTypesRepo;
 import jakarta.ejb.Stateless;
 import jakarta.inject.Inject;
-
-import java.util.Set;
 
 @Stateless
 public class TestService {
@@ -44,12 +45,11 @@ public class TestService {
         if (question.getAnswers() == null) {
             return false;
         }
-
         if (questionType.equalsIgnoreCase("qcm")) {
             return question.getAnswers()
                     .stream()
                     .anyMatch(Answer::isCorrect);
-        } else if (questionType.equals("true or false")) {
+        } else if (questionType.equalsIgnoreCase("true or false")) {
             return question.getAnswers()
                     .stream()
                     .anyMatch(a -> a.isCorrect() && "true".equalsIgnoreCase(a.getLabel()))
@@ -57,6 +57,10 @@ public class TestService {
                     && question.getAnswers()
                     .stream()
                     .filter(answer -> answer.getLabel().equalsIgnoreCase("true"))
+                    .count() == 1
+                    && question.getAnswers()
+                    .stream()
+                    .filter(Answer::isCorrect)
                     .count() == 1;
         }
         return false;

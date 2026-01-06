@@ -1,4 +1,4 @@
-package com.tsix.apirest.entity;
+package com.tsix.apirest.entity.test;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
