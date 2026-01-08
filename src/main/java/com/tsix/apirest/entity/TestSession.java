@@ -11,6 +11,14 @@ public class TestSession {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @ManyToOne
+    @JoinColumn(name = "test_id", nullable = false)
+    private Test test;
+
+    @ManyToOne
+    @JoinColumn(name = "access_code_id", nullable = false)
+    private TestAccessCode accessCode;
+
     @Column(nullable = false)
     private String candidateEmail;
 
@@ -22,11 +30,14 @@ public class TestSession {
     @Column(nullable = false)
     private boolean tokenUsed = false;
 
+    @Column(nullable = false)
     private LocalDateTime startTime;
 
+    @Column(nullable = false)
     private LocalDateTime endTime;
 
     @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
     private TestStatus status;
 
     private Integer score;
@@ -34,12 +45,38 @@ public class TestSession {
     public TestSession() {
     }
 
+    public TestSession(Test test, TestAccessCode accessCode, String candidateEmail, 
+                      LocalDateTime startTime, LocalDateTime endTime, TestStatus status) {
+        this.test = test;
+        this.accessCode = accessCode;
+        this.candidateEmail = candidateEmail;
+        this.startTime = startTime;
+        this.endTime = endTime;
+        this.status = status;
+    }
+
     public Long getId() {
         return id;
     }
-
+--
     public void setId(Long id) {
         this.id = id;
+    }
+
+    public Test getTest() {
+        return test;
+    }
+
+    public void setTest(Test test) {
+        this.test = test;
+    }
+
+    public TestAccessCode getAccessCode() {
+        return accessCode;
+    }
+
+    public void setAccessCode(TestAccessCode accessCode) {
+        this.accessCode = accessCode;
     }
 
     public String getCandidateEmail() {

@@ -1,7 +1,11 @@
 package com.tsix.apirest.rest;
 
+import com.tsix.apirest.dto.AccessCodeEntryRequestDTO;
+import com.tsix.apirest.dto.TestSessionResponseDTO;
 import com.tsix.apirest.entity.TestSession;
 import com.tsix.apirest.entity.TestStatus;
+import com.tsix.apirest.service.TestSessionService;
+import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
 import jakarta.transaction.Transactional;
@@ -19,8 +23,23 @@ public class CandidateTestResource {
     @PersistenceContext
     private EntityManager entityManager;
 
+    @Inject
+    private TestSessionService testSessionService;
+
     @POST
     @Path("/access")
+    @Transactional
+    public Response startTestSession(AccessCodeEntryRequestDTO requestDTO) {
+        TestSessionResponseDTO responseDTO = testSessionService.createSessionFromAccessCode(requestDTO);
+        
+        return Response
+                .status(Response.Status.CREATED)
+                .entity(responseDTO)
+                .build();
+    }
+
+    @POST
+    @Path("/access/legacy")
     @Transactional
     public Response grantAccess(AccessRequest request) {
         if (request == null || request.getToken() == null || request.getToken().isEmpty()) {
