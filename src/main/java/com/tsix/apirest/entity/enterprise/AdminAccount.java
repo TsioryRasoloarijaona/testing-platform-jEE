@@ -1,10 +1,18 @@
 package com.tsix.apirest.entity.enterprise;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.util.UUID;
 
 @Entity
+@AllArgsConstructor
+@NoArgsConstructor
+@Getter
+@Setter
 public class AdminAccount {
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
@@ -20,41 +28,14 @@ public class AdminAccount {
     @JoinColumn(name = "enterprise_id")
     private Enterprise enterprise ;
 
-    public AdminAccount(long id, String username, String password , Enterprise enterprise) {
-        this.id = id;
-        this.username = username;
-        this.password = password;
-        this.enterprise = enterprise;
+    public AdminAccount(int id) {
+        this.id = id ;
     }
 
-    public  AdminAccount(String username, String password) {
-        this.username = username;
-        this.password = password;
-    }
+    public AdminAccount(String username , String password , Enterprise enterprise){
+        this.username = username ;
+        this.password = password ;
+        this.enterprise = enterprise ;
 
-    public AdminAccount(String username , String password , Enterprise enterprise) {
-        this.username = username;
-        this.password = password;
-        this.enterprise = enterprise;
-    }
-
-    public AdminAccount() {}
-
-    public long getId() {
-        return id;
-    }
-
-    public String getUsername() {
-        return username;
-    }
-
-    public String getPassword(){return password;}
-
-    public UUID getEnterpriseId() {
-        return enterprise.getId();
-    }
-
-    public void setPassword(String password) {
-        this.password = password;
     }
 }

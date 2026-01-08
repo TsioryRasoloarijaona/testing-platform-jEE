@@ -1,16 +1,9 @@
-package com.tsix.apirest.dto;
+package com.tsix.apirest.dto.res;
 
-import com.tsix.apirest.entity.enterprise.Enterprise;
-import com.tsix.apirest.entity.test.Answer;
-import com.tsix.apirest.entity.test.OpenAnswer;
-import com.tsix.apirest.entity.test.QuestionTypes;
-import com.tsix.apirest.entity.test.TestQuestions;
-import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
 
-import java.util.HashSet;
 import java.util.Set;
 @AllArgsConstructor
 @Getter

@@ -1,5 +1,5 @@
 package com.tsix.apirest.rest;
-import com.tsix.apirest.dto.LoginAndResponse;
+import com.tsix.apirest.dto.res.LoginAndResponse;
 import com.tsix.apirest.entity.enterprise.Domain;
 import com.tsix.apirest.entity.enterprise.Enterprise;
 import com.tsix.apirest.repository.DomainRepo;

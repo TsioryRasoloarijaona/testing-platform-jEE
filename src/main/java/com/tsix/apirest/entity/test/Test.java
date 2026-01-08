@@ -2,17 +2,21 @@ package com.tsix.apirest.entity.test;
 
 import com.tsix.apirest.entity.enterprise.AdminAccount;
 import com.tsix.apirest.entity.enterprise.Enterprise;
+import com.tsix.apirest.utils.AccessCodeGenerator;
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
+import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
+import java.util.UUID;
 
 @Entity
 @AllArgsConstructor
 @NoArgsConstructor
-@Data
+@Setter
+@Getter
+
 public class Test {
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
@@ -32,11 +36,29 @@ public class Test {
     @Column(nullable = false)
     private int durationMinute ;
 
-    @Column(nullable = false)
+    @Column(columnDefinition = "boolean default true")
     private Boolean isActive ;
 
+    @Column(columnDefinition = "boolean default false")
     private Boolean isPublic ;
 
-    @OneToMany(mappedBy = "test")
-    private Set<TestQuestions> testQuestions ;
+    @OneToMany(mappedBy = "test" , cascade = CascadeType.ALL , orphanRemoval = true)
+    private Set<TestQuestions> testQuestions = new HashSet<>() ;
+
+    @Column(nullable = false)
+    private String accessCode ;
+
+    public Test(String name, UUID enterprise, int admin, int durationMinute) {
+        this.name = name;
+        this.enterprise = new Enterprise(enterprise) ;
+        this.adminAccount = new AdminAccount(admin) ;
+        this.durationMinute = durationMinute ;
+        this.accessCode = AccessCodeGenerator.generateAccessCode() ;
+    }
+
+    public void addQuestions(Question question , int position) {
+        TestQuestions tq = new TestQuestions(this , question , position) ;
+        this.testQuestions.add(tq) ;
+    }
+
 }

@@ -1,6 +1,5 @@
 package com.tsix.apirest.entity.test;
 
-import com.tsix.apirest.dto.QuestionResponse;
 import com.tsix.apirest.entity.enterprise.Enterprise;
 import jakarta.persistence.*;
 import lombok.*;

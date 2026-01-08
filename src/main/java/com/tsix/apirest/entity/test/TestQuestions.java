@@ -1,14 +1,13 @@
 package com.tsix.apirest.entity.test;
 
 import jakarta.persistence.*;
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 @Entity
 @AllArgsConstructor
 @NoArgsConstructor
-@Data
+@Getter
+@Setter
 @Table(name = "test_questions")
 public class TestQuestions {
     @Id
@@ -16,14 +15,18 @@ public class TestQuestions {
     private int id ;
 
     @ManyToOne
-    @JoinColumn(name = "question_id")
+    @JoinColumn(name = "question_id" , nullable = false)
     private Question question ;
 
     @ManyToOne
-    @JoinColumn(name = "test_id")
+    @JoinColumn(name = "test_id" , nullable = false)
     private Test test ;
     
     private int position ;
 
-    private String accessCode ;
+    public TestQuestions(Test test, Question question, int position) {
+        this.test = test;
+        this.question = question;
+        this.position = position;
+    }
 }

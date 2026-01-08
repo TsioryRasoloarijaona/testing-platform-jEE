@@ -1,4 +1,4 @@
-package com.tsix.apirest.dto;
+package com.tsix.apirest.dto.res;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;

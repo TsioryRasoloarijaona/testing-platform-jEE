@@ -1,9 +1,9 @@
 package com.tsix.apirest.mapper;
 
-import com.tsix.apirest.dto.AnswerResponse;
-import com.tsix.apirest.dto.KeywordResponse;
-import com.tsix.apirest.dto.OpenAnswerResponse;
-import com.tsix.apirest.dto.QuestionResponse;
+import com.tsix.apirest.dto.res.AnswerResponse;
+import com.tsix.apirest.dto.res.KeywordResponse;
+import com.tsix.apirest.dto.res.OpenAnswerResponse;
+import com.tsix.apirest.dto.res.QuestionResponse;
 import com.tsix.apirest.entity.test.Question;
 import jakarta.enterprise.context.ApplicationScoped;
 

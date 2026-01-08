@@ -1,7 +1,7 @@
 package unitTest;
 
-import com.tsix.apirest.dto.AnswerResponse;
-import com.tsix.apirest.dto.QuestionResponse;
+import com.tsix.apirest.dto.res.AnswerResponse;
+import com.tsix.apirest.dto.res.QuestionResponse;
 import com.tsix.apirest.entity.test.*;
 import com.tsix.apirest.mapper.QuestionMapper;
 import org.junit.jupiter.api.Test;

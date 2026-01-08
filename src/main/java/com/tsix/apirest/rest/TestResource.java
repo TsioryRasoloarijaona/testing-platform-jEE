@@ -1,6 +1,7 @@
 package com.tsix.apirest.rest;
 
-import com.tsix.apirest.dto.QuestionResponse;
+import com.tsix.apirest.dto.req.TestRequest;
+import com.tsix.apirest.dto.res.QuestionResponse;
 import com.tsix.apirest.entity.test.Question;
 import com.tsix.apirest.entity.test.QuestionTypes;
 import com.tsix.apirest.repository.QuestionRepo;
@@ -25,6 +26,18 @@ public class TestResource {
     private TestService service ;
 
     @POST
+    @Consumes("application/json")
+    @Transactional
+    public Response insertTest(TestRequest testRequest){
+        String saved = service.insertTest(testRequest) ;
+        return Response
+                .status(201)
+                .entity(saved)
+                .build() ;
+
+    }
+
+    @POST
     @Path("/questions")
     @Consumes("application/json")
     @Transactional
@@ -42,6 +55,17 @@ public class TestResource {
     @Produces(MediaType.APPLICATION_JSON)
     public Response getQuestions(){
         List<QuestionResponse> questions = service.allQuestion() ;
+        return Response
+                .ok()
+                .entity(questions)
+                .build() ;
+    }
+
+    @GET
+    @Path("/questions/{id}")
+    @Produces(MediaType.APPLICATION_JSON)
+    public Response getQuestionsByEnterprise(@PathParam("id") UUID id){
+        List<QuestionResponse> questions = service.allQuestionByEnterpriseId(id) ;
         return Response
                 .ok()
                 .entity(questions)

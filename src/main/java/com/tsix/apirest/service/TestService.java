@@ -1,19 +1,21 @@
 package com.tsix.apirest.service;
 
-import com.tsix.apirest.dto.QuestionResponse;
-import com.tsix.apirest.entity.test.Answer;
-import com.tsix.apirest.entity.test.OpenAnswer;
-import com.tsix.apirest.entity.test.Question;
-import com.tsix.apirest.entity.test.QuestionTypes;
+import com.tsix.apirest.dto.req.TestRequest;
+import com.tsix.apirest.dto.res.QuestionResponse;
+import com.tsix.apirest.entity.test.*;
 import com.tsix.apirest.exceptions.userExceptions.BadRequestException;
 import com.tsix.apirest.mapper.QuestionMapper;
+import com.tsix.apirest.mapper.TestMapper;
 import com.tsix.apirest.repository.OpenAnswerRepo;
 import com.tsix.apirest.repository.QuestionRepo;
 import com.tsix.apirest.repository.QuestionTypesRepo;
+import com.tsix.apirest.repository.TestRepo;
 import jakarta.ejb.Stateless;
 import jakarta.inject.Inject;
 
 import java.util.List;
+import java.util.UUID;
+import java.util.concurrent.atomic.AtomicInteger;
 
 @Stateless
 public class TestService {
@@ -25,6 +27,10 @@ public class TestService {
     private OpenAnswerRepo openAnswerRepo ;
     @Inject
     private QuestionMapper mapper ;
+    @Inject
+    private TestMapper testMapper ;
+    @Inject
+    private TestRepo testRepo ;
 
     public String insertQuestionAnswer(Question question){
         String questionType = questionTypesRepo
@@ -87,6 +93,27 @@ public class TestService {
         return questions.stream()
                 .map(mapper::toDto)
                 .toList() ;
+    }
+
+    public List<QuestionResponse> allQuestionByEnterpriseId(UUID id){
+        List<Question> questions = questionRepo.findByEnterpriseId(id) ;
+        return questions.stream()
+                .map(mapper::toDto)
+                .toList() ;
+    }
+
+    public String insertTest(TestRequest testRequest){
+        Test test = testMapper.toTest(testRequest) ;
+        List<Question> questions = testRequest.questions() ;
+        AtomicInteger position = new AtomicInteger(1);
+        questions.forEach(
+                question -> {
+                    test.addQuestions(question , position.get());
+                    position.getAndIncrement();
+                }
+        );
+        testRepo.save(test);
+        return "Test with id " + test.getId() + " saved successfully." ;
     }
 
 }
