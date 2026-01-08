@@ -5,6 +5,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.time.LocalDateTime;
 import java.util.Set;
 
 @Entity
@@ -27,6 +28,8 @@ public class Test {
     @Column(nullable = false)
     private String name ;
 
+    private String description ;
+
     @Column(nullable = false)
     private int durationMinute ;
 
@@ -34,6 +37,9 @@ public class Test {
     private Boolean isActive ;
 
     private Boolean isPublic ;
+
+    @Column(nullable = false)
+    private LocalDateTime createdAt ;
 
     @OneToMany(mappedBy = "test")
     private Set<TestQuestions> testQuestions ;

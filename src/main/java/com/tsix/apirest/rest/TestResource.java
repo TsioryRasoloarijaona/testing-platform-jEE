@@ -1,20 +1,27 @@
 package com.tsix.apirest.rest;
 
+import com.tsix.apirest.dto.TestRequestDTO;
+import com.tsix.apirest.dto.TestResponseDTO;
 import com.tsix.apirest.entity.Question;
 import com.tsix.apirest.entity.QuestionTypes;
 import com.tsix.apirest.repository.QuestionRepo;
 import com.tsix.apirest.repository.QuestionTypesRepo;
+import com.tsix.apirest.security.Secured;
 import com.tsix.apirest.service.TestService;
+import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.security.Keys;
 import jakarta.inject.Inject;
+import jakarta.servlet.http.Cookie;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.transaction.Transactional;
-import jakarta.ws.rs.Consumes;
-import jakarta.ws.rs.POST;
-import jakarta.ws.rs.Path;
-import jakarta.ws.rs.Produces;
+import jakarta.ws.rs.*;
+import jakarta.ws.rs.core.Context;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 
-import java.security.PrivateKey;
+import java.nio.charset.StandardCharsets;
+import java.security.Key;
 import java.util.List;
 
 @Path("/test")
@@ -61,6 +68,46 @@ public class TestResource {
                 .status(201)
                 .entity(q)
                 .build() ;
+    }
+
+    @POST
+    @Path("/s")
+    @Consumes(MediaType.APPLICATION_JSON)
+    @Produces(MediaType.APPLICATION_JSON)
+    @Secured
+    @Transactional
+    public Response createTest(TestRequestDTO requestDTO, @Context HttpServletRequest request) {
+        // Extract admin ID from JWT token
+        long adminId = extractAdminIdFromToken(request);
+        
+        TestResponseDTO responseDTO = service.createTest(requestDTO, adminId);
+        
+        return Response
+                .status(Response.Status.CREATED)
+                .entity(responseDTO)
+                .build();
+    }
+
+    private long extractAdminIdFromToken(HttpServletRequest request) {
+        Cookie[] cookies = request.getCookies();
+        if (cookies != null) {
+            for (Cookie cookie : cookies) {
+                if ("test_token".equals(cookie.getName())) {
+                    String token = cookie.getValue();
+                    String secret = System.getenv("SECRET");
+                    Key key = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
+                    
+                    Claims claims = Jwts.parser()
+                            .verifyWith((io.jsonwebtoken.security.SecretKey) key)
+                            .build()
+                            .parseSignedClaims(token)
+                            .getPayload();
+                    
+                    return Long.parseLong(claims.getSubject());
+                }
+            }
+        }
+        throw new ForbiddenException("No valid authentication token found");
     }
 
 }

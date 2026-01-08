@@ -54,6 +54,10 @@ public class AdminAccount {
         return enterprise.getId();
     }
 
+    public Enterprise getEnterprise() {
+        return enterprise;
+    }
+
     public void setPassword(String password) {
         this.password = password;
     }
