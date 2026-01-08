@@ -1,6 +1,6 @@
 package com.tsix.apirest.repository;
 
-import com.tsix.apirest.entity.TestQuestions;
+import com.tsix.apirest.entity.test.TestQuestions;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.persistence.EntityManager;
 @ApplicationScoped

@@ -1,6 +1,6 @@
 package com.tsix.apirest.rest;
 
-import com.tsix.apirest.dto.LoginAndResponse;
+import com.tsix.apirest.dto.res.LoginAndResponse;
 import com.tsix.apirest.service.EnterpriseService;
 import jakarta.inject.Inject;
 import jakarta.servlet.http.Cookie;

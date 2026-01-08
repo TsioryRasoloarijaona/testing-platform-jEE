@@ -1,9 +1,8 @@
 package com.tsix.apirest.repository;
 
-import com.tsix.apirest.entity.Test;
+import com.tsix.apirest.entity.test.Test;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.persistence.EntityManager;
-import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;
 
 @NoArgsConstructor

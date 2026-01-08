@@ -1,6 +1,6 @@
 package com.tsix.apirest.repository;
 
-import com.tsix.apirest.entity.AdminAccount;
+import com.tsix.apirest.entity.enterprise.AdminAccount;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.persistence.EntityManager;
 

@@ -1,5 +1,6 @@
-package com.tsix.apirest.entity;
+package com.tsix.apirest.entity.test;
 
+import com.tsix.apirest.entity.enterprise.Enterprise;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -31,14 +32,16 @@ public class Question {
     @OneToMany(
         mappedBy = "question",
         cascade = CascadeType.ALL,
-        orphanRemoval = true
+        orphanRemoval = true,
+            fetch = FetchType.EAGER
     )
     private Set<Answer> answers = new HashSet<>();
 
     @OneToOne(
             mappedBy = "question",
             cascade = CascadeType.ALL,
-            orphanRemoval = true
+            orphanRemoval = true,
+            fetch = FetchType.EAGER
     )
     private OpenAnswer openAnswers ;
 
@@ -49,7 +52,4 @@ public class Question {
     @JoinColumn(name = "enterprise_id")
     private Enterprise enterprise ;
 
-    public Question(int id) {
-        this.id = id;
-    }
 }

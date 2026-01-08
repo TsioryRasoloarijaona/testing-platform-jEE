@@ -1,4 +1,4 @@
-package com.tsix.apirest.entity;
+package com.tsix.apirest.entity.test;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -28,7 +28,8 @@ public class OpenAnswer {
     @OneToMany(
             mappedBy = "openAnswer",
             cascade = CascadeType.ALL,
-            orphanRemoval = true
+            orphanRemoval = true,
+            fetch = FetchType.EAGER
     )
     private Set<KeyWords> keyWords = new HashSet<>() ;
 }
