@@ -2,7 +2,6 @@ package com.tsix.apirest.entity.test;
 
 import com.tsix.apirest.entity.enterprise.AdminAccount;
 import com.tsix.apirest.entity.enterprise.Enterprise;
-import com.tsix.apirest.utils.AccessCodeGenerator;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -45,15 +44,11 @@ public class Test {
     @OneToMany(mappedBy = "test" , cascade = CascadeType.ALL , orphanRemoval = true)
     private Set<TestQuestions> testQuestions = new HashSet<>() ;
 
-    @Column(nullable = false)
-    private String accessCode ;
-
     public Test(String name, UUID enterprise, int admin, int durationMinute) {
         this.name = name;
         this.enterprise = new Enterprise(enterprise) ;
         this.adminAccount = new AdminAccount(admin) ;
         this.durationMinute = durationMinute ;
-        this.accessCode = AccessCodeGenerator.generateAccessCode() ;
     }
 
     public void addQuestions(Question question , int position) {

@@ -32,7 +32,7 @@ public class JwtFilter implements ContainerRequestFilter {
 
     private String extractToken(ContainerRequestContext ctx){
         Map<String , Cookie> cookies = ctx.getCookies();
-        Cookie jwtCookie = cookies.get("text_token") ;
+        Cookie jwtCookie = cookies.get("test_token") ;
         return jwtCookie != null ?
                 jwtCookie.getValue()
                 : null ;

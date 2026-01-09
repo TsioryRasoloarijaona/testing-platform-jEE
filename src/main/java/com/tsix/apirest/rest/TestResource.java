@@ -2,17 +2,29 @@ package com.tsix.apirest.rest;
 
 import com.tsix.apirest.dto.req.TestRequest;
 import com.tsix.apirest.dto.res.QuestionResponse;
+import com.tsix.apirest.dto.req.AccessCodeRequestDTO;
+import com.tsix.apirest.dto.res.AccessCodeResponseDTO;
 import com.tsix.apirest.entity.test.Question;
 import com.tsix.apirest.entity.test.QuestionTypes;
+import com.tsix.apirest.exceptions.userExceptions.ForbiddenException;
 import com.tsix.apirest.repository.QuestionRepo;
 import com.tsix.apirest.repository.QuestionTypesRepo;
+import com.tsix.apirest.security.Secured;
+import com.tsix.apirest.service.TestAccessCodeService;
 import com.tsix.apirest.service.TestService;
+import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.security.Keys;
 import jakarta.inject.Inject;
+import jakarta.servlet.http.Cookie;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.transaction.Transactional;
 import jakarta.ws.rs.*;
+import jakarta.ws.rs.core.Context;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.UUID;
 
@@ -23,7 +35,9 @@ public class TestResource {
     @Inject
     private QuestionTypesRepo questionTypesRepo;
     @Inject
-    private TestService service ;
+    private TestService service;
+    @Inject
+    private TestAccessCodeService accessCodeService;
 
     @POST
     @Consumes("application/json")
@@ -94,6 +108,50 @@ public class TestResource {
                 .status(201)
                 .entity(q)
                 .build() ;
+    }
+
+    @POST
+    @Path("/{testId}/access-codes")
+    @Consumes(MediaType.APPLICATION_JSON)
+    @Produces(MediaType.APPLICATION_JSON)
+    @Secured
+    @Transactional
+    public Response generateAccessCode(
+            @PathParam("testId") int testId,
+            AccessCodeRequestDTO requestDTO,
+            @Context HttpServletRequest request) {
+        
+        // Verify admin authentication
+        extractAdminIdFromToken(request);
+        
+        AccessCodeResponseDTO responseDTO = accessCodeService.generateAccessCode(testId, requestDTO);
+        
+        return Response
+                .status(Response.Status.CREATED)
+                .entity(responseDTO)
+                .build();
+    }
+
+    private long extractAdminIdFromToken(HttpServletRequest request) {
+        Cookie[] cookies = request.getCookies();
+        if (cookies != null) {
+            for (Cookie cookie : cookies) {
+                if ("test_token".equals(cookie.getName())) {
+                    String token = cookie.getValue();
+                    String secret = System.getenv("SECRET");
+                    var key = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
+                    
+                    Claims claims = Jwts.parser()
+                            .verifyWith(key)
+                            .build()
+                            .parseSignedClaims(token)
+                            .getPayload();
+                    
+                    return Long.parseLong(claims.getSubject());
+                }
+            }
+        }
+        throw new ForbiddenException("No valid authentication token found");
     }
 
 }
