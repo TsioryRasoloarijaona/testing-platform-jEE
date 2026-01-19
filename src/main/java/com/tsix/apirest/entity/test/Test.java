@@ -54,6 +54,8 @@ public class Test {
         this.adminAccount = new AdminAccount(admin) ;
         this.durationMinute = durationMinute ;
         this.accessCode = AccessCodeGenerator.generateAccessCode() ;
+        this.isActive = true ;
+        this.isPublic = false ;
     }
 
     public void addQuestions(Question question , int position) {

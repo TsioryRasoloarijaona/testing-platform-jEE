@@ -11,5 +11,4 @@ public record TestRequest(
         int id_admin ,
         int duration_minute ,
         List<Question> questions
-) {
-}
+) {}
