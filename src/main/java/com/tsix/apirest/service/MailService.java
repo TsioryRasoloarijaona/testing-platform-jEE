@@ -8,9 +8,9 @@ import jakarta.mail.internet.MimeMessage;
 import java.util.Properties;
 
 public class MailService {
-    private final String email = System.getenv("MAIL_USER") ;
+    private static final String email = System.getenv("MAIL_USER") ;
     public MailService(){}
-    Properties properties = new Properties();
+    static Properties properties = new Properties();
     {
         properties.put("mail.smtp.auth", "true");
         properties.put("mail.smtp.starttls.enable", "true");
@@ -18,14 +18,14 @@ public class MailService {
         properties.put("mail.smtp.port", "587");
     }
 
-    Session session = Session.getInstance(properties, new Authenticator() {
+    static Session session = Session.getInstance(properties, new Authenticator() {
         protected PasswordAuthentication getPasswordAuthentication() {
             String password = System.getenv("MAIL_PWD");
             return new PasswordAuthentication(email, password);
         }
     });
 
-    public String sendMail(String subject, String body , String recipient) throws MessagingException {
+    public static String sendMail(String subject, String body , String recipient) throws MessagingException {
         Message message = new MimeMessage(session) ;
         message.setFrom(new InternetAddress(email));
         message.setRecipients(
@@ -36,11 +36,6 @@ public class MailService {
         message.setText(body);
         Transport.send(message);
         return "Email sent successfully to"+recipient;
-    }
-
-    public static void main(String[] args) throws MessagingException {
-        MailService mailService = new MailService() ;
-        System.out.println(mailService.sendMail("test it", "this is from jee", "hei.tsiory@gmail.com"));
     }
 
 }

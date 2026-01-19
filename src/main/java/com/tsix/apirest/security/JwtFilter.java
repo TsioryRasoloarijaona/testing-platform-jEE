@@ -9,9 +9,11 @@ import jakarta.ws.rs.container.ContainerRequestContext;
 import jakarta.ws.rs.container.ContainerRequestFilter;
 import jakarta.ws.rs.core.Cookie;
 import jakarta.ws.rs.core.Response;
+import jakarta.ws.rs.core.SecurityContext;
 import jakarta.ws.rs.ext.Provider;
 
 import java.io.IOException;
+import java.security.Principal;
 import java.util.Map;
 
 @Secured
@@ -27,12 +29,40 @@ public class JwtFilter implements ContainerRequestFilter {
 
         if (jwt == null || !jwtUtils.isValid(jwt)) {
             abort(containerRequestContext);
+            return;
+        }
+
+        // Extract user data from JWT and inject into SecurityContext
+        UserPrincipal userPrincipal = jwtUtils.extractUserData(jwt);
+        if (userPrincipal != null) {
+            final SecurityContext currentSecurityContext = containerRequestContext.getSecurityContext();
+            containerRequestContext.setSecurityContext(new SecurityContext() {
+                @Override
+                public Principal getUserPrincipal() {
+                    return userPrincipal;
+                }
+
+                @Override
+                public boolean isUserInRole(String role) {
+                    return true; // Implement role checking if needed
+                }
+
+                @Override
+                public boolean isSecure() {
+                    return currentSecurityContext.isSecure();
+                }
+
+                @Override
+                public String getAuthenticationScheme() {
+                    return "Bearer";
+                }
+            });
         }
     }
 
     private String extractToken(ContainerRequestContext ctx){
         Map<String , Cookie> cookies = ctx.getCookies();
-        Cookie jwtCookie = cookies.get("text_token") ;
+        Cookie jwtCookie = cookies.get("test_token") ;
         return jwtCookie != null ?
                 jwtCookie.getValue()
                 : null ;

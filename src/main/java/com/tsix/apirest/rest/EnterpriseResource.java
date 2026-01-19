@@ -4,11 +4,15 @@ import com.tsix.apirest.entity.enterprise.Domain;
 import com.tsix.apirest.entity.enterprise.Enterprise;
 import com.tsix.apirest.repository.DomainRepo;
 import com.tsix.apirest.repository.EnterpriseRepo;
+import com.tsix.apirest.security.Secured;
+import com.tsix.apirest.security.TokenInfoExtractor;
 import com.tsix.apirest.service.EnterpriseService;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
 import jakarta.ws.rs.*;
+import jakarta.ws.rs.core.Context;
 import jakarta.ws.rs.core.Response;
+import jakarta.ws.rs.core.SecurityContext;
 
 import java.util.List;
 import java.util.UUID;
@@ -36,8 +40,9 @@ public class EnterpriseResource {
     }
 
     @GET
-    @Path("/{id}")
-    public Response getEnterpriseById(@PathParam("id") UUID id){
+    @Secured
+    public Response getEnterpriseById(@Context SecurityContext securityContext){
+        UUID id = TokenInfoExtractor.getEnterpriseIdFromToken(securityContext) ;
         return Response.ok(enterpriseRepo.findById((Enterprise.class) , id)).build() ;
     }
 
