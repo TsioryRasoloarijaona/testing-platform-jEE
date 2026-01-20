@@ -48,7 +48,7 @@ public class EnterpriseService {
         if (adminAccount.isPresent() && passwordMatches) {
             return JwtUtils.generateToken(
                     adminAccount.get().getId() ,
-                    adminAccount.get().getUsername()
+                    adminAccount.get().getEnterprise().getId()
             ) ;
         }
         throw new InvalidCredentialException();

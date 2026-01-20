@@ -12,10 +12,10 @@ public class TestMapper {
 
     public Test toTest(TestRequest testRequest){
         return new Test(
-                testRequest.name(),
-                testRequest.id_enterprise(),
-                testRequest.id_admin() ,
-                testRequest.duration_minute()
+                testRequest.getName(),
+                testRequest.getId_enterprise(),
+                testRequest.getId_admin() ,
+                testRequest.getDuration_minute()
         ) ;
     }
 }

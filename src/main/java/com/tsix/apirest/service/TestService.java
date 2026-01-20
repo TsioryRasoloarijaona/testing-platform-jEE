@@ -1,21 +1,26 @@
 package com.tsix.apirest.service;
 
 import com.tsix.apirest.dto.req.TestRequest;
+import com.tsix.apirest.dto.req.TestSessionReq;
 import com.tsix.apirest.dto.res.QuestionResponse;
+import com.tsix.apirest.dto.res.TestQuestionResponse;
+import com.tsix.apirest.dto.res.TestResponse;
+import com.tsix.apirest.entity.enterprise.Enterprise;
 import com.tsix.apirest.entity.test.*;
 import com.tsix.apirest.exceptions.userExceptions.BadRequestException;
 import com.tsix.apirest.mapper.QuestionMapper;
 import com.tsix.apirest.mapper.TestMapper;
-import com.tsix.apirest.repository.OpenAnswerRepo;
-import com.tsix.apirest.repository.QuestionRepo;
-import com.tsix.apirest.repository.QuestionTypesRepo;
-import com.tsix.apirest.repository.TestRepo;
+import com.tsix.apirest.mapper.TestSessionMapper;
+import com.tsix.apirest.repository.*;
 import jakarta.ejb.Stateless;
 import jakarta.inject.Inject;
+import jakarta.mail.MessagingException;
 
+import java.util.Comparator;
 import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.stream.Collectors;
 
 @Stateless
 public class TestService {
@@ -31,6 +36,10 @@ public class TestService {
     private TestMapper testMapper ;
     @Inject
     private TestRepo testRepo ;
+    @Inject
+    private TestSessionRepo testSessionRepo ;
+    @Inject
+    private EnterpriseRepo enterpriseRepo;
 
     public String insertQuestionAnswer(Question question){
         String questionType = questionTypesRepo
@@ -104,7 +113,7 @@ public class TestService {
 
     public String insertTest(TestRequest testRequest){
         Test test = testMapper.toTest(testRequest) ;
-        List<Question> questions = testRequest.questions() ;
+        List<Question> questions = testRequest.getQuestions() ;
         AtomicInteger position = new AtomicInteger(1);
         questions.forEach(
                 question -> {
@@ -114,6 +123,55 @@ public class TestService {
         );
         testRepo.save(test);
         return "Test with id " + test.getId() + " saved successfully." ;
+    }
+
+    public List<TestResponse> getTestsByEnterpriseId(UUID enterpriseId) {
+        List<Test> tests = testRepo.findByEnterpriseId(enterpriseId);
+        return tests.stream()
+                .map(this::mapToTestResponse)
+                .collect(Collectors.toList());
+    }
+
+    private TestResponse mapToTestResponse(Test test) {
+        return new TestResponse(
+                test.getId(),
+                test.getName(),
+                test.getDurationMinute(),
+                test.getIsActive(),
+                test.getIsPublic(),
+                test.getAccessCode(),
+                test.getEnterprise() != null ? test.getEnterprise().getId() : null,
+                test.getAdminAccount() != null ? test.getAdminAccount().getId() : null
+        );
+    }
+
+    public List<TestQuestionResponse> getQuestionsByTestId(int testId, UUID enterpriseId) {
+        Test test = testRepo.findByIdAndEnterpriseId(testId, enterpriseId)
+                .orElseThrow(() -> new BadRequestException(
+                        "Test not found or does not belong to your enterprise"));
+
+        return test.getTestQuestions().stream()
+                .sorted(Comparator.comparingInt(tq -> tq.getPosition()))
+                .map(mapper::toTestQuestionDto)
+                .collect(Collectors.toList());
+    }
+
+    public String registerCandidate(TestSessionReq req, UUID enterpriseId){
+        List<TestSession> testSessions = TestSessionMapper.toEntity(req) ;
+        testSessionRepo.saveAll(testSessions) ;
+        String enterpriseName = enterpriseRepo.findById(Enterprise.class , enterpriseId).get().getName() ;
+        testSessions.forEach(
+                t -> {
+                    try {
+                        MailService.sendMail("test invitation from "+enterpriseName ,
+                                "you are invited to pass a test . your access code is : "+t.getCodeSession() ,
+                                t.getEmailCandidate()) ;
+                    } catch (MessagingException e) {
+                        throw new RuntimeException(e);
+                    }
+                }
+        );
+        return "Test invitation sent successfully" ;
     }
 
 }

@@ -48,12 +48,18 @@ public class Test {
     @Column(nullable = false)
     private String accessCode ;
 
-    public Test(String name, UUID enterprise, int admin, int durationMinute) {
+    public Test(String name, UUID enterprise, Long admin, int durationMinute) {
         this.name = name;
         this.enterprise = new Enterprise(enterprise) ;
         this.adminAccount = new AdminAccount(admin) ;
         this.durationMinute = durationMinute ;
         this.accessCode = AccessCodeGenerator.generateAccessCode() ;
+        this.isActive = true ;
+        this.isPublic = false ;
+    }
+
+    public Test(int testId) {
+        this.id = testId ;
     }
 
     public void addQuestions(Question question , int position) {
