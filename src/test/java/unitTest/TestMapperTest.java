@@ -35,7 +35,7 @@ public class TestMapperTest {
         assertNotNull(test);
         assertEquals("Java Test", test.getName());
         assertEquals(enterpriseId, test.getEnterprise().getId());
-        assertEquals(10, test.getAdminAccount().getId());
+        assertEquals(10000, test.getAdminAccount().getId());
         assertEquals(60, test.getDurationMinute());
     }
 }

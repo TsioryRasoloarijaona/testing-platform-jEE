@@ -45,15 +45,11 @@ public class Test {
     @OneToMany(mappedBy = "test" , cascade = CascadeType.ALL , orphanRemoval = true)
     private Set<TestQuestions> testQuestions = new HashSet<>() ;
 
-    @Column(nullable = false)
-    private String accessCode ;
-
     public Test(String name, UUID enterprise, Long admin, int durationMinute) {
         this.name = name;
         this.enterprise = new Enterprise(enterprise) ;
         this.adminAccount = new AdminAccount(admin) ;
         this.durationMinute = durationMinute ;
-        this.accessCode = AccessCodeGenerator.generateAccessCode() ;
         this.isActive = true ;
         this.isPublic = false ;
     }
