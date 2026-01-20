@@ -45,14 +45,4 @@ public class MailService {
         return "Email sent successfully to " + recipient;
     }
 
-    public static void main(String[] args) {
-        try {
-            System.out.println(
-                    sendMail("Test", "This is a test email",
-                            "nahoma.rasolorijaona@edu.isga.ma")
-            );
-        } catch (MessagingException e) {
-            e.printStackTrace();
-        }
-    }
 }
