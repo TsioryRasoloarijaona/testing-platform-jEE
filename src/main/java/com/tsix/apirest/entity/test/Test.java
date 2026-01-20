@@ -58,6 +58,10 @@ public class Test {
         this.isPublic = false ;
     }
 
+    public Test(int testId) {
+        this.id = testId ;
+    }
+
     public void addQuestions(Question question , int position) {
         TestQuestions tq = new TestQuestions(this , question , position) ;
         this.testQuestions.add(tq) ;

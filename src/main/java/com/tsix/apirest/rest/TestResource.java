@@ -1,7 +1,10 @@
 package com.tsix.apirest.rest;
 
 import com.tsix.apirest.dto.req.TestRequest;
+import com.tsix.apirest.dto.req.TestSessionReq;
 import com.tsix.apirest.dto.res.QuestionResponse;
+import com.tsix.apirest.dto.res.TestQuestionResponse;
+import com.tsix.apirest.dto.res.TestResponse;
 import com.tsix.apirest.entity.enterprise.Enterprise;
 import com.tsix.apirest.entity.test.Question;
 import com.tsix.apirest.entity.test.QuestionTypes;
@@ -78,6 +81,32 @@ public class TestResource {
                 .build() ;
     }
 
+    @GET
+    @Secured
+    @Produces(MediaType.APPLICATION_JSON)
+    public Response getTestsByEnterprise(@Context SecurityContext securityContext){
+        UUID enterpriseId = TokenInfoExtractor.getEnterpriseIdFromToken(securityContext);
+        List<TestResponse> tests = service.getTestsByEnterpriseId(enterpriseId);
+        return Response
+                .ok()
+                .entity(tests)
+                .build();
+    }
+
+    @GET
+    @Path("/{testId}/questions")
+    @Secured
+    @Produces(MediaType.APPLICATION_JSON)
+    public Response getQuestionsByTestId(@PathParam("testId") int testId,
+                                          @Context SecurityContext securityContext) {
+        UUID enterpriseId = TokenInfoExtractor.getEnterpriseIdFromToken(securityContext);
+        List<TestQuestionResponse> questions = service.getQuestionsByTestId(testId, enterpriseId);
+        return Response
+                .ok()
+                .entity(questions)
+                .build();
+    }
+
     @POST
     @Path("/question/type")
     @Consumes("application/json")
@@ -102,4 +131,17 @@ public class TestResource {
                 .build() ;
     }
 
+    @POST
+    @Path("/invitation")
+    @Consumes("application/json")
+    @Transactional
+    @Secured
+    public Response inviteCandidates(@Context SecurityContext securityContext , TestSessionReq req){
+        UUID enterpriseId = TokenInfoExtractor.getEnterpriseIdFromToken(securityContext) ;
+        String res = service.registerCandidate(req , enterpriseId) ;
+        return Response
+                .status(201)
+                .entity(res)
+                .build() ;
+    }
 }
