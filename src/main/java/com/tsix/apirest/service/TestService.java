@@ -139,7 +139,6 @@ public class TestService {
                 test.getDurationMinute(),
                 test.getIsActive(),
                 test.getIsPublic(),
-                test.getAccessCode(),
                 test.getEnterprise() != null ? test.getEnterprise().getId() : null,
                 test.getAdminAccount() != null ? test.getAdminAccount().getId() : null
         );

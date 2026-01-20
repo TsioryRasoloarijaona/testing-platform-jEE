@@ -17,7 +17,6 @@ public class TestResponse {
     private int durationMinute;
     private Boolean isActive;
     private Boolean isPublic;
-    private String accessCode;
     private UUID enterpriseId;
     private Long adminAccountId;
 }
