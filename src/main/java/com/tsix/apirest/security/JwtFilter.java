@@ -32,7 +32,7 @@ public class JwtFilter implements ContainerRequestFilter {
             return;
         }
 
-        // Extract user data from JWT and inject into SecurityContext
+
         UserPrincipal userPrincipal = jwtUtils.extractUserData(jwt);
         if (userPrincipal != null) {
             final SecurityContext currentSecurityContext = containerRequestContext.getSecurityContext();
@@ -44,7 +44,7 @@ public class JwtFilter implements ContainerRequestFilter {
 
                 @Override
                 public boolean isUserInRole(String role) {
-                    return true; // Implement role checking if needed
+                    return true;
                 }
 
                 @Override

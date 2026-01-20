@@ -23,7 +23,7 @@ public class TestMapperTest {
         TestRequest request = new TestRequest(
                 "Java Test",
                 enterpriseId,
-                10,
+                10000L,
                 60,
                 questions
         );

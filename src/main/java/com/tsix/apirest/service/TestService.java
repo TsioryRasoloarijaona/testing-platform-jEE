@@ -104,7 +104,7 @@ public class TestService {
 
     public String insertTest(TestRequest testRequest){
         Test test = testMapper.toTest(testRequest) ;
-        List<Question> questions = testRequest.questions() ;
+        List<Question> questions = testRequest.getQuestions() ;
         AtomicInteger position = new AtomicInteger(1);
         questions.forEach(
                 question -> {

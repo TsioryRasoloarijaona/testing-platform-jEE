@@ -2,16 +2,22 @@ package com.tsix.apirest.rest;
 
 import com.tsix.apirest.dto.req.TestRequest;
 import com.tsix.apirest.dto.res.QuestionResponse;
+import com.tsix.apirest.entity.enterprise.Enterprise;
 import com.tsix.apirest.entity.test.Question;
 import com.tsix.apirest.entity.test.QuestionTypes;
 import com.tsix.apirest.repository.QuestionRepo;
 import com.tsix.apirest.repository.QuestionTypesRepo;
+import com.tsix.apirest.security.Secured;
+import com.tsix.apirest.security.TokenInfoExtractor;
+import com.tsix.apirest.security.UserPrincipal;
 import com.tsix.apirest.service.TestService;
 import jakarta.inject.Inject;
 import jakarta.transaction.Transactional;
 import jakarta.ws.rs.*;
+import jakarta.ws.rs.core.Context;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
+import jakarta.ws.rs.core.SecurityContext;
 
 import java.util.List;
 import java.util.UUID;
@@ -28,7 +34,11 @@ public class TestResource {
     @POST
     @Consumes("application/json")
     @Transactional
-    public Response insertTest(TestRequest testRequest){
+    @Secured
+    public Response insertTest(@Context SecurityContext securityContext , TestRequest testRequest){
+        UserPrincipal userPrincipal = TokenInfoExtractor.getUserPrincipal(securityContext) ;
+        testRequest.setId_admin(userPrincipal.getUserId());
+        testRequest.setId_enterprise(userPrincipal.getEnterpriseId());
         String saved = service.insertTest(testRequest) ;
         return Response
                 .status(201)
@@ -42,7 +52,11 @@ public class TestResource {
     @Consumes("application/json")
     @Transactional
     @Produces(MediaType.APPLICATION_JSON)
-    public Response insertQuestions(Question question){
+    @Secured
+    public Response insertQuestions(@Context SecurityContext securityContext , Question question){
+        UUID enterpriseId = TokenInfoExtractor.getEnterpriseIdFromToken(securityContext) ;
+        Enterprise e = new Enterprise(enterpriseId) ;
+        question.setEnterprise(e) ;
         String saved = service.insertQuestionAnswer(question) ;
         return Response
                 .status(201)
@@ -50,21 +64,13 @@ public class TestResource {
                 .build() ;
     }
 
-    @GET
-    @Path("/questions")
-    @Produces(MediaType.APPLICATION_JSON)
-    public Response getQuestions(){
-        List<QuestionResponse> questions = service.allQuestion() ;
-        return Response
-                .ok()
-                .entity(questions)
-                .build() ;
-    }
 
     @GET
-    @Path("/questions/{id}")
+    @Path("/questions")
+    @Secured
     @Produces(MediaType.APPLICATION_JSON)
-    public Response getQuestionsByEnterprise(@PathParam("id") UUID id){
+    public Response getQuestionsByEnterprise(@Context SecurityContext securityContext){
+        UUID id = TokenInfoExtractor.getEnterpriseIdFromToken(securityContext) ;
         List<QuestionResponse> questions = service.allQuestionByEnterpriseId(id) ;
         return Response
                 .ok()

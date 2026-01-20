@@ -16,7 +16,7 @@ import java.util.UUID;
 public class AdminAccount {
     @Id
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
-    private long id ;
+    private Long id ;
 
     @Column(unique = true , nullable = false)
     private String username ;
@@ -28,7 +28,7 @@ public class AdminAccount {
     @JoinColumn(name = "enterprise_id")
     private Enterprise enterprise ;
 
-    public AdminAccount(int id) {
+    public AdminAccount(Long id) {
         this.id = id ;
     }
 
