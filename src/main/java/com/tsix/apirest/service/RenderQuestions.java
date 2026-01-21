@@ -25,8 +25,9 @@ public class RenderQuestions {
     public CandidateAuthResponse responseAfterAuth(int idTest){
         Optional<Test> test = testRepo.findById(Test.class , idTest) ;
         String testName = test.isPresent() ? test.get().getName() : "Unknown Test" ;
+        int duration = test.map(Test::getDurationMinute).orElse(0) ;
         Long totalQuestions = testQuestionRepo.countByTestId(idTest) ;
-        return new CandidateAuthResponse(testName , totalQuestions) ;
+        return new CandidateAuthResponse(testName , totalQuestions , duration , idTest) ;
     }
 
     public List<CandidateQuestionResponse> getAllQuestionsByTestId(int testId) {
