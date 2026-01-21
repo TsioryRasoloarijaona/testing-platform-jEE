@@ -19,15 +19,12 @@ public class QuestionMapperTest {
 
         // ===== GIVEN =====
 
-        QuestionTypes type = new QuestionTypes();
-        type.setType("QCM");
-
         Question question = new Question();
         question.setId(1);
         question.setLabel("What is Java?");
         question.setHint("Programming language");
         question.setPoints(5);
-        question.setTypes(type);
+        question.setQuestionType(QuestionType.QCM);
 
         Answer a1 = new Answer();
         a1.setId(10);
@@ -71,7 +68,7 @@ public class QuestionMapperTest {
         assertEquals(1, dto.getId());
         assertEquals("What is Java?", dto.getLabel());
         assertEquals("Programming language", dto.getHint());
-        assertEquals("QCM", dto.getTypes());
+        assertEquals("qcm", dto.getTypes()); // Display name from enum
         assertEquals(5, dto.getPoints());
 
         // Answers

@@ -1,9 +1,6 @@
 package unitTest;
 
-import com.tsix.apirest.entity.test.Answer;
-import com.tsix.apirest.entity.test.KeyWords;
-import com.tsix.apirest.entity.test.OpenAnswer;
-import com.tsix.apirest.entity.test.Question;
+import com.tsix.apirest.entity.test.*;
 import com.tsix.apirest.service.TestService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -30,7 +27,7 @@ public class TestServiceTest {
 
         q.setAnswers(Set.of(a1, a2));
 
-        assertTrue(service.checkAnswer(q, "qcm"));
+        assertTrue(service.checkAnswer(q, QuestionType.QCM));
     }
 
     @Test
@@ -41,7 +38,7 @@ public class TestServiceTest {
 
         q.setAnswers(Set.of(a1, a2));
 
-        assertFalse(service.checkAnswer(q, "qcm"));
+        assertFalse(service.checkAnswer(q, QuestionType.QCM));
     }
 
 
@@ -54,7 +51,7 @@ public class TestServiceTest {
 
         q.setAnswers(Set.of(aTrue, aFalse));
 
-        assertTrue(service.checkAnswer(q, "true or false"));
+        assertTrue(service.checkAnswer(q, QuestionType.TRUE_OR_FALSE));
     }
     @Test
     void should_Return_False_For_True_False_When_More_Than_One_Correct_Answer() {
@@ -62,7 +59,7 @@ public class TestServiceTest {
         Answer aTrue = new Answer(0, q, "true", true);
         Answer aFalse = new Answer(0, q, "true", false);
         q.setAnswers(Set.of(aTrue, aFalse));
-        assertFalse(service.checkAnswer(q, "true or false"));
+        assertFalse(service.checkAnswer(q, QuestionType.TRUE_OR_FALSE));
     }
 
     @Test
@@ -71,7 +68,7 @@ public class TestServiceTest {
         Answer aTrue = new Answer(0, q, "true", true);
         Answer aFalse = new Answer(0, q, "false", true);
         q.setAnswers(Set.of(aTrue, aFalse));
-        assertFalse(service.checkAnswer(q, "true or false"));
+        assertFalse(service.checkAnswer(q, QuestionType.TRUE_OR_FALSE));
     }
 
     @Test
@@ -86,7 +83,7 @@ public class TestServiceTest {
 
         q.setOpenAnswers(oa);
 
-        assertTrue(service.checkOpenAnswer(q, "open question"));
+        assertTrue(service.checkOpenAnswer(q, QuestionType.OPEN_QUESTION));
     }
 
     @Test
@@ -98,6 +95,6 @@ public class TestServiceTest {
 
         q.setOpenAnswers(oa);
 
-        assertFalse(service.checkOpenAnswer(q, "open question"));
+        assertFalse(service.checkOpenAnswer(q, QuestionType.OPEN_QUESTION));
     }
 }

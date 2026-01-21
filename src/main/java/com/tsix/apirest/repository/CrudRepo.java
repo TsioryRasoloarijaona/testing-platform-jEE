@@ -37,4 +37,12 @@ public abstract class CrudRepo<T>{
                 .ofNullable(entityManager
                         .find(clazz, id));
     }
+
+    public T update(T entity){
+        return entityManager.merge(entity);
+    }
+
+    public void delete(T entity){
+        entityManager.remove(entity);
+    }
 }

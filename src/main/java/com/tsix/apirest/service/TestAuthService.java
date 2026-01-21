@@ -1,7 +1,7 @@
 package com.tsix.apirest.service;
 
 import com.tsix.apirest.dto.req.CandidateAuthReq;
-import com.tsix.apirest.entity.enterprise.AdminAccount;
+import com.tsix.apirest.entity.TestSessionStatus;
 import com.tsix.apirest.entity.test.Test;
 import com.tsix.apirest.entity.test.TestSession;
 import com.tsix.apirest.exceptions.userExceptions.InvalidCredentialException;
@@ -10,8 +10,8 @@ import com.tsix.apirest.repository.TestSessionRepo;
 import com.tsix.apirest.security.JwtUtils;
 import jakarta.ejb.Stateless;
 import jakarta.inject.Inject;
-import org.mindrot.jbcrypt.BCrypt;
 
+import java.util.Map;
 import java.util.Optional;
 
 
@@ -22,25 +22,21 @@ public class TestAuthService {
     @Inject
     private TestSessionRepo testSessionRepo;
     private static final String dummyPassword = "$2a$12$C6UzMDM.H6dfI/f/IKcEeOe4Gk6bZx1vKp2M9U1J0zQeC9Z9e" ;
-    public String authManager(CandidateAuthReq candidateAuthReq){
-        Optional<TestSession> testSession = testSessionRepo.findByEmail(candidateAuthReq.email()) ;
-        String accessCode = (testSession.isPresent())
-                ? testSession.get().getCodeSession()
+    public Map<String , Object> authManager(CandidateAuthReq candidateAuthReq){
+        Optional<TestSession> testSession = testSessionRepo.findByCodeSession(candidateAuthReq.accessCode()) ;
+        String email = (testSession.isPresent())
+                ? testSession.get().getEmailCandidate()
                 : dummyPassword ;
-        boolean passwordMatches = accessCode.equals(candidateAuthReq.accessCode()) ;
-        if (testSession.isPresent() && passwordMatches) {
-            long id = testRepo.findById(Test.class, testSession
-                            .get()
-                            .getTest()
-                            .getId())
-                    .orElseThrow()
-                    .getId();
-            return JwtUtils.generateToken(
-                    id ,
-                    null
-            );
+        boolean availableSession = testSession.isPresent() && testSession.get().getIsUsed() ;
+        boolean emailMatch = email.equals(candidateAuthReq.email()) ;
+        if (testSession.isPresent() && emailMatch && !availableSession) {
+            Long testSessionId = testSession.get().getId();
+            testSessionRepo.updateTestSessionIsUsed(testSessionId , true);
+            testSessionRepo.updateTestSessionStatus(testSessionId , TestSessionStatus.ACTIVE);
+            int testId = testSession.get().getTest().getId();
+            String token =  JwtUtils.generateToken(testSessionId , null);
+            return Map.of("testId" , testId , "token" , token);
         }
-
         throw new InvalidCredentialException();
     }
 }

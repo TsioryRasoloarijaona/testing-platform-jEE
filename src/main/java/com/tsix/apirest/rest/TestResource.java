@@ -7,9 +7,7 @@ import com.tsix.apirest.dto.res.TestQuestionResponse;
 import com.tsix.apirest.dto.res.TestResponse;
 import com.tsix.apirest.entity.enterprise.Enterprise;
 import com.tsix.apirest.entity.test.Question;
-import com.tsix.apirest.entity.test.QuestionTypes;
 import com.tsix.apirest.repository.QuestionRepo;
-import com.tsix.apirest.repository.QuestionTypesRepo;
 import com.tsix.apirest.security.Secured;
 import com.tsix.apirest.security.TokenInfoExtractor;
 import com.tsix.apirest.security.UserPrincipal;
@@ -29,8 +27,6 @@ import java.util.UUID;
 public class TestResource {
     @Inject
     private QuestionRepo questionRepo;
-    @Inject
-    private QuestionTypesRepo questionTypesRepo;
     @Inject
     private TestService service ;
 
@@ -60,6 +56,8 @@ public class TestResource {
         UUID enterpriseId = TokenInfoExtractor.getEnterpriseIdFromToken(securityContext) ;
         Enterprise e = new Enterprise(enterpriseId) ;
         question.setEnterprise(e) ;
+        question.setId(0);
+
         String saved = service.insertQuestionAnswer(question) ;
         return Response
                 .status(201)
@@ -107,29 +105,6 @@ public class TestResource {
                 .build();
     }
 
-    @POST
-    @Path("/question/type")
-    @Consumes("application/json")
-    @Transactional
-    public Response insertQuestionType(List<QuestionTypes> types){
-        List<QuestionTypes> q = questionTypesRepo.saveAll(types) ;
-        return Response
-                .status(201)
-                .entity(q)
-                .build() ;
-    }
-
-    @POST
-    @Path("/question/types")
-    @Consumes("application/json")
-    @Transactional
-    public Response insertQuestionTypes(QuestionTypes types){
-        QuestionTypes q = questionTypesRepo.save(types) ;
-        return Response
-                .status(201)
-                .entity(q)
-                .build() ;
-    }
 
     @POST
     @Path("/invitation")
@@ -143,5 +118,19 @@ public class TestResource {
                 .status(201)
                 .entity(res)
                 .build() ;
+    }
+
+    @GET
+    @Path("/{testId}/sessions")
+    @Secured
+    @Produces(MediaType.APPLICATION_JSON)
+    public Response getTestSessionsByTestId(@PathParam("testId") int testId,
+                                            @Context SecurityContext securityContext) {
+        UUID enterpriseId = TokenInfoExtractor.getEnterpriseIdFromToken(securityContext);
+        List<com.tsix.apirest.dto.res.TestSessionResponse> sessions = service.getTestSessionsByTestId(testId, enterpriseId);
+        return Response
+                .ok()
+                .entity(sessions)
+                .build();
     }
 }

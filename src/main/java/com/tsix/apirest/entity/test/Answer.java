@@ -19,7 +19,7 @@ public class Answer {
     @Column(nullable = false)
     private String label ;
     @Column(nullable = false , name = "is_correct")
-    private boolean isCorrect ;
+    private boolean correct ;
 
 
 }

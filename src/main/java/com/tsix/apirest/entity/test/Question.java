@@ -14,7 +14,8 @@ import java.util.Set;
 @NoArgsConstructor
 public class Question {
     @Id
-    @GeneratedValue(strategy = GenerationType.SEQUENCE)
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "question_seq")
+    @SequenceGenerator(name = "question_seq", sequenceName = "question_seq", allocationSize = 50)
     private int id ;
 
     @Column(nullable = false)
@@ -22,9 +23,9 @@ public class Question {
 
     private String hint ;
 
-    @ManyToOne
-    @JoinColumn(name = "question_types_id")
-    private QuestionTypes types ;
+    @Enumerated(EnumType.STRING)
+    @Column(name = "question_type", nullable = false)
+    private QuestionType questionType;
 
     @Column(nullable = false)
     private double points ;

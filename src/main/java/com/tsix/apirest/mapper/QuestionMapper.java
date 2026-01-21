@@ -19,7 +19,7 @@ public class QuestionMapper {
                 question.getId(),
                 question.getLabel(),
                 question.getHint(),
-                question.getTypes().getType(),
+                question.getQuestionType() != null ? question.getQuestionType().getDisplayName() : "Unknown",
                 question.getPoints(),
 
                 question.getAnswers().stream()
@@ -53,7 +53,7 @@ public class QuestionMapper {
                 question.getId(),
                 question.getLabel(),
                 question.getHint(),
-                question.getTypes().getType(),
+                question.getQuestionType() != null ? question.getQuestionType().getDisplayName() : "Unknown",
                 question.getPoints(),
 
                 question.getAnswers().stream()
