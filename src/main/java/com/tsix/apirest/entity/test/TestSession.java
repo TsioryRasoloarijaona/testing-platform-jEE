@@ -1,5 +1,6 @@
 package com.tsix.apirest.entity.test;
 
+import com.tsix.apirest.entity.TestSessionStatus;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -16,34 +17,31 @@ public class TestSession {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     
-    @Column(name = "candidateemail", nullable = false)
+    @Column(name = "candidate_email", nullable = false)
     private String emailCandidate;
     
     @Column(name = "token", nullable = false)
     private String codeSession;
     
-    @Column(name = "starttime", nullable = false)
+    @Column(name = "start_time", nullable = false)
     private LocalDateTime dateCreation = LocalDateTime.now();
     
-    @Column(name = "tokenexpiresat")
+    @Column(name = "token_expires_at")
     private LocalDateTime dateExpiration;
     
-    @Column(name = "tokenused", nullable = false)
+    @Column(name = "token_used", nullable = false)
     private Boolean isUsed = false;
     
     @Column(name = "status", nullable = false)
-    private String status = "PLANNED";
-    
-    @Column(name = "endtime")
-    private LocalDateTime endTime;
+    @Enumerated(EnumType.STRING)
+    private TestSessionStatus status = TestSessionStatus.PLANNED;
     
     @Column(name = "score")
-    private Integer score;
+    private double score;
     
     @ManyToOne
     @JoinColumn(name = "test_id")
     private Test test;
-    
-    @Column(name = "access_code_id")
-    private Long accessCodeId;
+
+
 }

@@ -19,4 +19,10 @@ public class TestQuestionRepo extends CrudRepo <TestQuestions>{
                 .getResultList() ;
 
     }
+
+    public Long countByTestId(int testId){
+        return entityManager.createQuery("SELECT COUNT(t) FROM TestQuestions t where  t.test.id = :testId", Long.class)
+                .setParameter("testId", testId)
+                .getSingleResult();
+    }
 }

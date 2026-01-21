@@ -1,6 +1,6 @@
 package com.tsix.apirest.entity;
 
-public enum TestStatus {
+public enum TestSessionStatus {
     PLANNED,
     SCHEDULED,
     ACTIVE,

@@ -4,7 +4,7 @@ import jakarta.ws.rs.core.Response;
 
 public class InvalidCredentialException extends UserException{
     public InvalidCredentialException() {
-        super("invalid credentials");
+        super("invalid credentials or expired token");
     }
 
     @Override

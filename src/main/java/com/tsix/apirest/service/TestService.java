@@ -27,8 +27,6 @@ public class TestService {
     @Inject
     private QuestionRepo questionRepo;
     @Inject
-    private QuestionTypesRepo questionTypesRepo;
-    @Inject
     private OpenAnswerRepo openAnswerRepo ;
     @Inject
     private QuestionMapper mapper ;
@@ -42,19 +40,29 @@ public class TestService {
     private EnterpriseRepo enterpriseRepo;
 
     public String insertQuestionAnswer(Question question){
-        String questionType = questionTypesRepo
-                .findById(QuestionTypes.class, question
-                        .getTypes()
-                        .getId())
-                .orElseThrow()
-                .getType();
+        QuestionType questionType = question.getQuestionType();
+
+        if (questionType == null) {
+            throw new BadRequestException("Question type is required");
+        }
+
         if(checkAnswer(question, questionType)){
-            question.getAnswers().forEach(answer -> answer.setQuestion(question));
+            // Reset IDs for answers to force generation of new IDs
+            question.getAnswers().forEach(answer -> {
+                answer.setId(0);
+                answer.setQuestion(question);
+            });
             questionRepo.save(question);
             return "Question with id " + question.getId() + " saved successfully." ;
         } else if (checkOpenAnswer(question, questionType)) {
             OpenAnswer openAnswer = question.getOpenAnswers();
-            question.getOpenAnswers().getKeyWords().forEach(keyWords -> keyWords.setOpenAnswer(openAnswer));
+
+            //openAnswer.setId(0);
+
+            question.getOpenAnswers().getKeyWords().forEach(keyWords -> {
+                keyWords.setId(0);
+                keyWords.setOpenAnswer(openAnswer);
+            });
             openAnswer.setQuestion(question);
             Question q = questionRepo.save(question);
             return "Question with id " + q.getId() + " and its open answer saved successfully." ;
@@ -62,15 +70,15 @@ public class TestService {
        throw new BadRequestException("Invalid answers for question type: " + questionType) ;
     }
 
-    public boolean checkAnswer(Question question , String questionType) {
+    public boolean checkAnswer(Question question, QuestionType questionType) {
         if (question.getAnswers() == null) {
             return false;
         }
-        if (questionType.equalsIgnoreCase("qcm")) {
+        if (questionType == QuestionType.QCM) {
             return question.getAnswers()
                     .stream()
                     .anyMatch(Answer::isCorrect);
-        } else if (questionType.equalsIgnoreCase("true or false")) {
+        } else if (questionType == QuestionType.TRUE_OR_FALSE) {
             return question.getAnswers()
                     .stream()
                     .anyMatch(a -> a.isCorrect() && "true".equalsIgnoreCase(a.getLabel()))
@@ -87,10 +95,10 @@ public class TestService {
         return false;
     }
 
-    public boolean checkOpenAnswer(Question question , String questionType ){
+    public boolean checkOpenAnswer(Question question, QuestionType questionType ){
         if (question.getOpenAnswers() == null){
             return false ;
-        } else if (questionType.equalsIgnoreCase("open question")) {
+        } else if (questionType == QuestionType.OPEN_QUESTION) {
             OpenAnswer openAnswer = question.getOpenAnswers();
             return !openAnswer.getKeyWords().isEmpty();
         }
@@ -163,7 +171,7 @@ public class TestService {
                 t -> {
                     try {
                         MailService.sendMail("test invitation from "+enterpriseName ,
-                                "you are invited to pass a test . your access code is : "+t.getCodeSession() ,
+                                "you are invited to pass a test . your access code is : "+t.getCodeSession() +" be careful this code be only valid before "+t.getDateExpiration() ,
                                 t.getEmailCandidate()) ;
                     } catch (MessagingException e) {
                         throw new RuntimeException(e);
@@ -171,6 +179,32 @@ public class TestService {
                 }
         );
         return "Test invitation sent successfully" ;
+    }
+
+    public List<com.tsix.apirest.dto.res.TestSessionResponse> getTestSessionsByTestId(int testId, UUID enterpriseId) {
+        // Verify test belongs to enterprise
+        Test test = testRepo.findByIdAndEnterpriseId(testId, enterpriseId)
+                .orElseThrow(() -> new BadRequestException("Test not found or access denied"));
+
+        List<TestSession> sessions = testSessionRepo.findByTestId(testId);
+
+        return sessions.stream()
+                .map(session -> {
+                    com.tsix.apirest.dto.res.TestSessionResponse response = new com.tsix.apirest.dto.res.TestSessionResponse();
+                    response.setSessionId(session.getId());
+                    response.setCandidateEmail(session.getEmailCandidate());
+                    response.setAccessCode(session.getCodeSession());
+                    response.setStartTime(session.getDateCreation());
+                    response.setExpirationTime(session.getDateExpiration());
+                    response.setIsUsed(session.getIsUsed());
+                    response.setStatus(session.getStatus().name());
+                    response.setScore(session.getScore());
+                    response.setTestName(test.getName());
+                    response.setTestId(test.getId());
+                    response.setTestDuration(test.getDurationMinute());
+                    return response;
+                })
+                .collect(Collectors.toList());
     }
 
 }

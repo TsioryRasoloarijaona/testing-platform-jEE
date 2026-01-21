@@ -21,7 +21,7 @@ import java.util.regex.Pattern;
 public class GroqScoringService {
     
     private static final String GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions";
-    private static final String GROQ_API_KEY = System.getenv("GROQ_API_KEY"); // Set via environment variable
+    private static final String GROQ_API_KEY = System.getenv("GROQ_API_KEY");
     
     public OpenQuestionScoreResponse scoreOpenQuestion(OpenQuestionScoreRequest request) {
         if (GROQ_API_KEY == null || GROQ_API_KEY.isEmpty()) {
@@ -46,8 +46,7 @@ public class GroqScoringService {
                 request.getStudentAnswer(),
                 request.getMaxPoints()
             );
-            
-            // Build Groq API request
+
             JsonObject message1 = Json.createObjectBuilder()
                     .add("role", "system")
                     .add("content", "You are an expert teacher. Always respond with valid JSON only.")
@@ -69,8 +68,7 @@ public class GroqScoringService {
                     .add("temperature", 0.3)
                     .add("max_tokens", 500)
                     .build();
-            
-            // Call Groq API
+
             Response response = client
                     .target(GROQ_API_URL)
                     .request(MediaType.APPLICATION_JSON)
@@ -88,8 +86,7 @@ public class GroqScoringService {
                         .getJsonObject(0)
                         .getJsonObject("message")
                         .getString("content");
-                
-                // Parse JSON from content
+
                 JsonObject result = extractJsonFromContent(content);
                 
                 return new OpenQuestionScoreResponse(
@@ -126,7 +123,7 @@ public class GroqScoringService {
     
     private JsonObject extractJsonFromContent(String content) {
         try {
-            // Try to find JSON in the content
+
             Pattern pattern = Pattern.compile("\\{[^}]+\\}");
             Matcher matcher = pattern.matcher(content);
             
